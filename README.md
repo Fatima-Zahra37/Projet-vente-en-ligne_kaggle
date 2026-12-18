@@ -1,11 +1,53 @@
-# 🛒 Analyse Vente en Ligne — Dataset Kaggle
+# 🛒 Vente en ligne B2B (Royaume-Uni, 2010-2011) : quels clients génèrent le plus de chiffre d'affaires ?
+
+> **En bref** : 29 % des clients (les « Champions ») réalisent 76,8 % du chiffre d'affaires des clients identifiés. Novembre 2011 concentre à lui seul 14,5 % du chiffre d'affaires de la période.
+
+## ❓ Question métier
+
+Quels clients génèrent le plus de chiffre d'affaires, et sur quels produits, marchés et périodes l'entreprise doit-elle concentrer ses efforts ?
 
 ## 📌 Contexte
 
 Ce projet analyse la performance commerciale d'un e-commerce B2B britannique
-(Online Retail Dataset — UCI Machine Learning Repository) sur la période 2010-2011.
+(Online Retail Dataset, UCI Machine Learning Repository) sur la période 2010-2011.
 Il simule une mission d'analyse complète : exploration, nettoyage, KPI, segmentation
 clients et restitution dans un tableau de bord Power BI interactif.
+
+## 💡 Principaux enseignements
+
+- L'activité accélère nettement à partir de septembre 2011 et culmine en novembre.
+- **Novembre 2011 concentre 14,5 % du CA de la période** : saisonnalité pré-fêtes très marquée.
+- **29 % des clients (Champions) génèrent 76,8 % du CA des clients identifiés** : risque de concentration élevé.
+- Les **Pays-Bas** sont le premier marché international malgré un faible nombre de clients.
+- Le **panier moyen néerlandais (3 053 £)** est le plus élevé des marchés internationaux.
+- Les clients commandent **en semaine, avec un pic en fin de matinée** → comportement B2B confirmé.
+- Décembre 2011 n'est couvert que jusqu'au 9 : sa baisse apparente ne reflète pas une baisse des ventes.
+
+## 📊 Aperçu du tableau de bord
+
+![Tableau de bord Power BI](images/dashboard_kaggle.png)
+
+## 📊 Résultats clés
+
+### 💰 Chiffre d'affaires
+- **CA total** : 10 396 458 £
+- **Meilleur mois** : novembre 2011, 1 503 867 £
+- **Heure de pointe** : 12h → clientèle B2B confirmée
+
+### 🛍️ Produits
+- **Top produit CA** : REGENCY CAKESTAND 3 TIER, 174 157 £
+- **Top produit volume** : WORLD WAR 2 GLIDERS ASSTD DESIGNS, 54 951 unités
+- **Produit le plus cher** : PICNIC BASKET WICKER 60 PIECES, 649,50 £ (prix unitaire moyen)
+
+### 👤 Clients
+- **4 334 clients identifiés** segmentés
+- **Champions** : 29 % des clients génèrent 6 528 099 £ (76,8 % du CA des clients identifiés)
+- **Concentration du CA** : les 20 % meilleurs clients réalisent 73,9 % du CA, proche de la règle des 80/20
+
+### 🌍 Géographie
+- **Royaume-Uni** : marché dominant
+- **Pays-Bas** : n°1 international, panier moyen 3 053 £
+- **Allemagne et France** : plus grand nombre de clients internationaux
 
 ## 🎯 Objectifs
 
@@ -21,31 +63,9 @@ clients et restitution dans un tableau de bord Power BI interactif.
 |-----------|--------|
 | Marché | Royaume-Uni (B2B) |
 | Période | 1er décembre 2010 → 9 décembre 2011 |
-| Source | Online Retail Dataset — Kaggle / UCI |
+| Source | Online Retail Dataset, UCI (également diffusé sur Kaggle) |
 | Volume initial | 541 909 transactions |
 | Volume après nettoyage | 524 876 transactions |
-
-## 📂 Structure du dépôt
-
-```text
-Projet-vente-en-ligne_kaggle/
-│
-├── data/
-│   ├── online_retail_clean.csv       ← Dataset source (Kaggle, séparateur ;)
-│   └── online_retail_bigquery.csv    ← Dataset nettoyé, exporté pour BigQuery
-│
-├── notebooks/
-│   └── analyse.ipynb                 ← EDA, nettoyage, analyses, segmentation clients
-│
-├── sql/                              ← Requêtes BigQuery (KPI et validation)
-│
-├── powerbi/
-│   └── dashboard_kaggle.pbix         ← Dashboard Power BI interactif
-│
-├── requirements.txt                  ← Librairies Python utilisées
-└── README.md                         ← Documentation du projet
-```
-
 
 ## 📊 Conventions métier
 
@@ -68,32 +88,6 @@ Projet-vente-en-ligne_kaggle/
 | Panier moyen | CA ÷ Nb commandes |
 | Score de valeur client | Score Récence + Fréquence + Montant (1 à 4 par dimension) |
 
-## 📊 Aperçu du tableau de bord
-
-![Tableau de bord Power BI](images/dashboard_kaggle.png)
-
-## 📊 Résultats clés
-
-### 💰 Chiffre d'affaires
-- **CA total** : £10,396,458
-- **Meilleur mois** : Novembre 2011 — £1,503,867
-- **Heure de pointe** : 12h → clientèle B2B confirmée
-
-### 🛍️ Produits
-- **Top produit CA** : REGENCY CAKESTAND 3 TIER — £174,157
-- **Top produit volume** : WORLD WAR 2 GLIDERS ASSTD DESIGNS — 54,951 unités
-- **Produit le plus cher** : PICNIC BASKET WICKER 60 PIECES — £649.50 (prix unitaire moyen)
-
-### 👤 Clients
-- **4 334 clients identifiés** segmentés
-- **Champions** : 29 % des clients génèrent £6,528,099 (76,8 % du CA des clients identifiés)
-- **Concentration du CA** : les 20 % meilleurs clients réalisent 73,9 % du CA, proche de la règle des 80/20
-
-### 🌍 Géographie
-- **Royaume-Uni** : marché dominant
-- **Netherlands** : n°1 international, panier moyen £3,053
-- **Germany & France** : plus grand nombre de clients internationaux
-
 ## 🔧 Décisions techniques
 
 **Nettoyage des données :**
@@ -110,7 +104,7 @@ pour ne pas fausser le CA total.
 - **Commandes fantômes** : deux commandes géantes (74 215 et 80 995 unités) ont été
   annulées quelques minutes après leur saisie. Supprimer uniquement les lignes d'annulation
   laissait la commande d'origine dans les ventes. Ces deux commandes ont été exclues,
-  soit £245,653 de CA qui n'a jamais été réalisé.
+  soit 245 653 £ de CA qui n'a jamais été réalisé.
 
 **Segmentation clients :**
 Découpage en quartiles (1 à 4) sur trois dimensions : récence, fréquence et montant.
@@ -127,15 +121,26 @@ Modèle avec table `Dim_Date` reliée à la table de faits `Online_Retail`.
 Mesures DAX pour CA N-1 et évolutions en %.
 Filtre Année interactif (2010 / 2011).
 
-## 💡 Principaux enseignements
+## 📂 Structure du dépôt
 
-- L'activité accélère nettement à partir de septembre 2011 et culmine en novembre.
-- **Novembre 2011 concentre 14,5 % du CA de la période** — saisonnalité pré-fêtes très marquée.
-- **29 % des clients (Champions) génèrent 76,8 % du CA des clients identifiés** — risque de concentration élevé.
-- Les **Pays-Bas** sont le marché international le plus rentable malgré un faible volume de clients.
-- Le **panier moyen néerlandais (£3,053)** est le plus élevé des marchés internationaux.
-- Les clients commandent **en semaine, avec un pic en fin de matinée** → comportement B2B confirmé.
-- Décembre 2011 n'est couvert que jusqu'au 9 : sa baisse apparente ne reflète pas une baisse des ventes.
+```text
+Projet-vente-en-ligne_kaggle/
+│
+├── data/
+│   ├── online_retail_clean.csv       ← Dataset source (Kaggle, séparateur ;)
+│   └── online_retail_bigquery.csv    ← Dataset nettoyé, exporté pour BigQuery
+│
+├── notebooks/
+│   └── analyse.ipynb                 ← EDA, nettoyage, analyses, segmentation clients
+│
+├── sql/                              ← Requêtes BigQuery (KPI et validation)
+│
+├── powerbi/
+│   └── dashboard_kaggle.pbix         ← Dashboard Power BI interactif
+│
+├── requirements.txt                  ← Librairies Python utilisées
+└── README.md                         ← Documentation du projet
+```
 
 ## 🛠️ Stack technique
 
@@ -179,14 +184,13 @@ pip install -r requirements.txt
 ## 📁 Source des données
 
 - **Dataset** : Online Retail Dataset
-- **Source** : [Kaggle](https://www.kaggle.com/)
-- **Origine** : UCI Machine Learning Repository
-- **Période** : 1er décembre 2010 — 9 décembre 2011
-- **Volume** : 541,909 transactions initiales → 524,876 après nettoyage
+- **Source** : [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/352/online+retail) (également diffusé sur Kaggle)
+- **Période** : 1er décembre 2010 au 9 décembre 2011
+- **Volume** : 541 909 transactions initiales → 524 876 après nettoyage
 
 ---
 
 ## 👩‍💻 Auteure
 
-**Fatima-Zahra F.** — Data Analyst
+**Fatima-Zahra F.**, Data Analyst
 [GitHub](https://github.com/Fatima-Zahra37)
